@@ -24,7 +24,7 @@
 
   <div class="admin-card table-card">
     <p-table #dt [(selection)]="selectedEmployees" selectionMode="multiple"
-      [showCurrentPageReport]="true" [rowsPerPageOptions]="[5,10]" [paginator]="true" [rows]="10"
+      [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50,100]" [paginator]="true" [rows]="100"
       currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
       [globalFilterFields]="[
         'EmployeeCode',

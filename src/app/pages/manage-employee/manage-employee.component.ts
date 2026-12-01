@@ -86,10 +86,29 @@ export class ManageEmployeeComponent implements OnDestroy {
         )
       )
       .subscribe((res) => {
+        this.keepCurrentPage();
         this.employees = res;
         this.loading = false;
         this.updateStats();
       }));
+  }
+
+  // Firestore sends a fresh list after every change (Attend, Played, Edit...). The table
+  // re-applies its column filters to new data, which normally jumps back to page 1.
+  private keepCurrentPage() {
+    const dt: any = this.dt;
+    if (!dt || this.loading) return;
+    const first = dt.first;
+    if (dt.hasFilter()) {
+      // PrimeNG skips the page reset while this flag is set and clears it after filtering.
+      dt.restoringFilter = true;
+    }
+    setTimeout(() => {
+      // Stay on the same page, or the last page if rows were removed.
+      const total = (dt.filteredValue || dt.value || []).length;
+      const lastPageFirst = Math.max(0, Math.floor((total - 1) / dt.rows) * dt.rows);
+      dt.first = Math.min(first, lastPageFirst);
+    });
   }
 
   getStatus(item: any): 'played' | 'attended' | 'registered' | 'pending' | '' {
